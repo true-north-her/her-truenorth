@@ -16,3 +16,4 @@
 - [x] Add AI-powered TrueNorth program recommendations for prospective members
 - [x] Update the shared navbar to Home, About us, Islands, Team, and Join TrueNorth links
 - [x] Build the integrated TrueNorth Archipelago page at `/islands`, including the interactive map, island details, shared navigation, and responsive QA
+- [x] Create and connect the 1200×630 TrueNorth social share image

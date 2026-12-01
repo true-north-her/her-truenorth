@@ -17,6 +17,7 @@ import { TrueNorthNavbar } from "@/components/truenorth/navbar";
 import { trueNorthLinks, trueNorthSocialLinks } from "@/lib/truenorth-links";
 
 const SITE_URL = "https://her-truenorth.lovable.app/";
+const SOCIAL_IMAGE_URL = "https://her-truenorth.lovable.app/og-image.png";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -37,6 +38,10 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: SOCIAL_IMAGE_URL },
+      { property: "og:image:alt", content: "TrueNorth — A calmer way to live, beside the sea." },
+      { name: "twitter:image", content: SOCIAL_IMAGE_URL },
+      { name: "twitter:image:alt", content: "TrueNorth — A calmer way to live, beside the sea." },
     ],
     links: [{ rel: "canonical", href: SITE_URL }],
     scripts: [
