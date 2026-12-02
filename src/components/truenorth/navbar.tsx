@@ -28,6 +28,7 @@ function CoastalProgress({ fillRef }: { fillRef: React.RefObject<SVGSVGElement |
 
 export function TrueNorthNavbar() {
   const [open, setOpen] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const headerRef = useRef<HTMLElement>(null);
   const fillRef = useRef<SVGSVGElement>(null);
@@ -35,12 +36,18 @@ export function TrueNorthNavbar() {
 
   useEffect(() => {
     let frame = 0;
+    let scrollTopVisible = false;
     const update = () => {
       frame = 0;
       const available = document.documentElement.scrollHeight - window.innerHeight;
       const progress = available > 0 ? Math.min(1, Math.max(0, window.scrollY / available)) : 0;
       fillRef.current?.style.setProperty("clip-path", `inset(0 ${(1 - progress) * 100}% 0 0)`);
       headerRef.current?.toggleAttribute("data-scrolled", window.scrollY > 12);
+      const shouldShowScrollTop = window.scrollY > 300;
+      if (shouldShowScrollTop !== scrollTopVisible) {
+        scrollTopVisible = shouldShowScrollTop;
+        setShowScrollTop(shouldShowScrollTop);
+      }
       const boundary = window.innerHeight * .35;
       let active = "";
       navigation.forEach(({ id }) => {
@@ -104,6 +111,20 @@ export function TrueNorthNavbar() {
       </div>
       <CoastalProgress fillRef={fillRef} />
       <nav id="mobile-navigation" className="navbar-mobile" aria-label="Mobile navigation" hidden={!open}>{links}{join}</nav>
+      <Button asChild size="icon" className="scroll-to-top" data-visible={showScrollTop}>
+        <a
+          href={pathname === "/" ? "#top" : "#islands-top"}
+          aria-label="Scroll to top"
+          aria-hidden={!showScrollTop}
+          tabIndex={showScrollTop ? 0 : -1}
+        >
+          <svg className="scroll-to-top-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 4.5 15.2 14 12 12.2 8.8 14 12 4.5Z" fill="currentColor" />
+            <path d="M12 12.2v7.3" />
+          </svg>
+        </a>
+      </Button>
     </header>
   );
 }
