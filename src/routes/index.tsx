@@ -9,6 +9,7 @@ import seasideRose from "@/assets/truenorth-seaside-rose.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { CommunityRecommender } from "@/components/truenorth/community-recommender";
+import { CommunityStories } from "@/components/truenorth/community-stories";
 import { BrandMark, CompassDivider, EditorialLabel } from "@/components/truenorth/brand";
 import { FoundingCircle } from "@/components/truenorth/founding-circle";
 import { MeetOurTeam } from "@/components/truenorth/meet-our-team";
@@ -241,6 +242,8 @@ function Index() {
       <FoundingCircle />
 
       <MeetOurTeam />
+
+      <CommunityStories />
 
       <NewsletterSignup />
       <footer className="bg-primary px-5 py-10 text-primary-foreground md:px-10">
