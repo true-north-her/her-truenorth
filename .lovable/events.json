@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.newsletter_signup": {
+      "event_schema_version": 1,
+      "description": "A visitor successfully subscribes to the TrueNorth newsletter after the provider confirms the signup.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "page_path": {
+            "description": "The site path where the signup completed.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "page_path"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}
